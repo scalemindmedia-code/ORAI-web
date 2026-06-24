@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+* { -webkit-font-smoothing: antialiased; }
+
+html { scroll-behavior: smooth; }
+body { background: #080C14; color: #DDE4EF; }
+
+@layer utilities {
+  .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+}

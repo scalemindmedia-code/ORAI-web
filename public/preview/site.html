@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-lang="he">
+<head>
+  <script>
+    localStorage.setItem('tf_data', JSON.stringify({
+      store: {
+        phone: "050-123-4567",
+        whatsapp: "972501234567",
+        address_he: "רחוב הרצל 15, נצרת עילית",
+        address_ar: "شارع هرتزل 15، الناصرة",
+        hours_he: "שני–שישי\n10:00–19:00",
+        hours_ar: "الاثنين–الجمعة\n10:00–19:00",
+        instagram: "@style.boutique.demo"
+      },
+      products: [
+        { id:"p1", name_he:"ביקיני צבעוני", name_ar:"بكيني ملون", image:"https://images.pexels.com/photos/31094950/pexels-photo-31094950.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop", badge_he:"חדש", badge_ar:"جديد", show_badge:true },
+        { id:"p2", name_he:"חליפת ים טורקיז", name_ar:"مايوه تركواز", image:"https://images.pexels.com/photos/16027537/pexels-photo-16027537.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop", badge_he:"הנמכר ביותר", badge_ar:"الأكثر مبيعاً", show_badge:true },
+        { id:"p3", name_he:"חליפת ים אדומה", name_ar:"مايوه أحمر", image:"https://images.pexels.com/photos/27542218/pexels-photo-27542218.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop", badge_he:"", badge_ar:"", show_badge:false },
+        { id:"p4", name_he:"שמלת קיץ פרחונית", name_ar:"فستان صيفي", image:"https://images.pexels.com/photos/4589213/pexels-photo-4589213.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop", badge_he:"בלעדי", badge_ar:"حصري", show_badge:true }
+      ]
+    }));
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna Boutique — بوتيك أزياء نسائية | בוטיק אופנה נשי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Heebo:wght@300;400;500;600;700;800;900&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * { -webkit-font-smoothing: antialiased; }
+
+    :root {
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+      --off-white: #F7F7F7;
+      --gray: #6B6B6B;
+      --gray-light: #E8E8E8;
+      --gray-mid: #C4C4C4;
+      --champagne: #E8395A;
+      --champagne-hover: #FF5470;
+    }
+
+    html[data-lang="ar"] body { font-family: 'Cairo', sans-serif; }
+    html[data-lang="he"] body { font-family: 'Heebo', sans-serif; }
+    html[data-lang="ar"] .lang-he { display: none !important; }
+    html[data-lang="he"] .lang-ar { display: none !important; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { border: none; background: none; cursor: pointer; font-family: inherit; }
+
+    /* ── Scroll animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ── Announcement bar ── */
+    #ann-bar {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── Navbar ── */
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-light);
+      transition: box-shadow 0.3s ease;
+    }
+    #navbar.shadowed { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      color: var(--black);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--black);
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--black);
+      transition: width 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    html[data-lang="he"] .nav-links a::after { right: auto; left: 0; }
+    .nav-links a:hover { opacity: 1; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+
+    .lang-toggle {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border: 1.5px solid var(--black);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      background: transparent;
+      color: var(--black);
+    }
+    .lang-toggle:hover { background: var(--black); color: var(--white); }
+    .lang-toggle:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+    .nav-wa {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: #25D366;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 3px;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22,1,0.36,1);
+    }
+    .nav-wa:hover { opacity: 0.88; transform: translateY(-1px); }
+    .nav-wa:focus-visible { outline: 2px solid #25D366; outline-offset: 2px; }
+
+    /* Mobile menu */
+    .burger {
+      display: none;
+      width: 38px; height: 38px;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 5px;
+      cursor: pointer;
+    }
+    .burger span {
+      display: block; width: 22px; height: 1.8px;
+      background: var(--black);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    #mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--gray-light);
+      background: var(--white);
+    }
+    #mobile-nav a {
+      display: block;
+      padding: 16px 32px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--gray-light);
+      transition: background 0.2s ease;
+    }
+    #mobile-nav a:hover { background: var(--off-white); }
+    #mobile-nav a:focus-visible { outline: 2px solid var(--black); outline-offset: -2px; }
+
+    /* ── Hero ── */
+    #hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: #1a1a1a;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      transition: transform 8s ease;
+    }
+    #hero:hover .hero-bg img { transform: scale(1.03); }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 64px 80px;
+      max-width: 700px;
+    }
+    html[data-lang="he"] .hero-content { margin-right: auto; }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--champagne);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: clamp(42px, 6vw, 86px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.68);
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 14px 32px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1);
+    }
+    .btn-primary:hover { background: var(--champagne); color: var(--white); transform: translateY(-2px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: var(--white);
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 13px 30px;
+      border: 1.5px solid rgba(255,255,255,0.55);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1);
+    }
+    .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+    .btn-outline-white:active { transform: translateY(0); }
+    .btn-outline-white:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+    /* ── Section wrapper ── */
+    .section { padding: 80px 0; }
+    .section-inner { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      gap: 16px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+    .section-link {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      opacity: 0.5;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .section-link:hover { opacity: 1; }
+    .section-link:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+    /* ── Product grid ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .product-card {
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-card:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+    .product-img-wrap {
+      position: relative;
+      overflow: hidden;
+      background: var(--off-white);
+      aspect-ratio: 3/4;
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+    }
+    html[data-lang="he"] .product-badge { right: auto; left: 12px; }
+
+    .product-info { padding: 14px 4px 4px; }
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+    .product-cta {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      transition: color 0.2s ease;
+    }
+    .product-card:hover .product-cta { color: var(--black); }
+
+    /* ── Category tiles ── */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .cat-tile {
+      position: relative;
+      overflow: hidden;
+      height: 480px;
+      display: flex;
+      align-items: flex-end;
+      cursor: pointer;
+    }
+    .cat-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .cat-tile:hover img { transform: scale(1.06); }
+    .cat-tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
+    }
+    .cat-tile-content {
+      position: relative;
+      z-index: 2;
+      padding: 32px;
+      width: 100%;
+    }
+    .cat-tile-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 14px;
+      display: block;
+    }
+    .cat-tile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1);
+    }
+    .cat-tile:hover .cat-tile-btn { background: var(--champagne); color: var(--white); transform: translateY(-2px); }
+    .cat-tile-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+    /* ── Dark about strip ── */
+    #about-strip {
+      background: var(--black);
+      color: var(--white);
+      padding: 96px 0;
+    }
+    .about-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 18px;
+    }
+    .about-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .about-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 36px;
+    }
+    .about-img-wrap {
+      position: relative;
+      height: 480px;
+      overflow: hidden;
+    }
+    .about-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .about-img-wrap:hover img { transform: scale(1.04); }
+    .about-img-accent {
+      position: absolute;
+      bottom: -1px;
+      left: -1px;
+      right: -1px;
+      height: 3px;
+      background: var(--champagne);
+    }
+
+    /* ── Gallery strip ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: var(--off-white);
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.08); opacity: 0.88; }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+    .gallery-item-overlay svg { color: white; }
+
+    /* ── Contact section ── */
+    #contact {
+      background: var(--off-white);
+      padding: 96px 0;
+    }
+    .contact-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 32px;
+      text-align: center;
+    }
+    .contact-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .contact-sub {
+      font-size: 16px;
+      color: var(--gray);
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s ease;
+    }
+    .contact-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.08); }
+    .contact-card-icon {
+      width: 48px; height: 48px;
+      margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 50%;
+    }
+    .contact-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+    .contact-card-value {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--black);
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 16px 36px;
+      border-radius: 3px;
+      transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1);
+    }
+    .wa-btn:hover { opacity: 0.88; transform: translateY(-2px); }
+    .wa-btn:active { transform: translateY(0); }
+    .wa-btn:focus-visible { outline: 2px solid #25D366; outline-offset: 3px; }
+
+    /* ── Newsletter ── */
+    #newsletter {
+      background: var(--black);
+      color: var(--white);
+      padding: 72px 0;
+      text-align: center;
+    }
+    .newsletter-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(20px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+    .newsletter-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 28px;
+    }
+    .newsletter-form {
+      display: flex;
+      max-width: 440px;
+      margin: 0 auto;
+      gap: 0;
+    }
+    html[data-lang="ar"] .newsletter-form { direction: ltr; }
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-family: inherit;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-left: none;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    html[data-lang="ar"] .newsletter-form input { border-left: 1px solid rgba(255,255,255,0.2); border-right: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.35); }
+    .newsletter-form input:focus { border-color: rgba(255,255,255,0.5); }
+    .newsletter-form button {
+      background: var(--champagne);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 22px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+    .newsletter-form button:hover { opacity: 0.88; }
+    .newsletter-form button:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 60px 0 32px;
+    }
+    .footer-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 52px;
+    }
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .footer-tagline {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 20px;
+      max-width: 240px;
+    }
+    .footer-social { display: flex; gap: 14px; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22,1,0.36,1);
+    }
+    .footer-social a:hover { border-color: var(--white); color: var(--white); transform: translateY(-2px); }
+    .footer-social a:focus-visible { outline: 2px solid rgba(255,255,255,0.5); outline-offset: 2px; }
+
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s ease;
+    }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-col ul a:focus-visible { outline: 2px solid rgba(255,255,255,0.4); outline-offset: 2px; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-wa { display: none; }
+      .burger { display: flex; }
+      .hero-content { padding: 0 28px 60px; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .cat-tile { height: 360px; }
+      .about-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 28px; }
+      .contact-cards { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .section-inner { padding: 0 20px; }
+      .section { padding: 56px 0; }
+    }
+    @media (max-width: 480px) {
+      .product-grid { gap: 10px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<script>(function(){/* preview mode - no gate */})();
+</script>
+
+  <!-- ── Announcement bar ── -->
+  <div id="ann-bar">
+    <span class="lang-ar">✨ بوتيك أزياء نسائية راقية — الناصرة &nbsp;|&nbsp; 050-123-4567</span>
+    <span class="lang-he">✨ בוטיק אופנה נשי — נצרת עילית &nbsp;|&nbsp; 050-123-4567</span>
+  </div>
+
+  <!-- ── Navbar ── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <!-- Logo -->
+      <a href="#" class="nav-logo">LUNA BOUTIQUE</a>
+
+      <!-- Nav links -->
+      <ul class="nav-links">
+        <li><a href="#new-arrivals" class="lang-ar">وصل حديثاً</a><a href="#new-arrivals" class="lang-he">חדש</a></li>
+        <li><a href="#categories" class="lang-ar">المجموعات</a><a href="#categories" class="lang-he">קולקציות</a></li>
+        <li><a href="#about-strip" class="lang-ar">عنّا</a><a href="#about-strip" class="lang-he">אודות</a></li>
+        <li><a href="#contact" class="lang-ar">تواصلي</a><a href="#contact" class="lang-he">צרי קשר</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" id="lang-btn" aria-label="Switch language">
+          <span class="lang-ar">עברית</span>
+          <span class="lang-he">عربي</span>
+        </button>
+        <a href="https://wa.me/972501234567" target="_blank" rel="noopener" class="nav-wa">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span class="lang-ar">واتساب</span>
+          <span class="lang-he">WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Mobile burger -->
+      <button class="burger" id="burger-btn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobile-nav">
+      <a href="#new-arrivals" class="lang-ar">وصل حديثاً</a>
+      <a href="#new-arrivals" class="lang-he">חדש</a>
+      <a href="#categories" class="lang-ar">المجموعات</a>
+      <a href="#categories" class="lang-he">קולקציות</a>
+      <a href="#about-strip" class="lang-ar">عنّا</a>
+      <a href="#about-strip" class="lang-he">אודות</a>
+      <a href="#contact" class="lang-ar">تواصلي معنا</a>
+      <a href="#contact" class="lang-he">צרי קשר</a>
+      <a href="https://wa.me/972501234567" target="_blank" rel="noopener" style="color:#25D366;">
+        <span class="lang-ar">📱 واتساب — 050-123-4567</span>
+        <span class="lang-he">📱 WhatsApp — 050-123-4567</span>
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <div class="hero-bg">
+      <img src="https://images.pexels.com/photos/10486125/pexels-photo-10486125.jpeg?auto=compress&cs=tinysrgb&w=1440&h=900&fit=crop" alt="" aria-hidden="true">
+    </div>
+    <!-- Color strip at bottom of hero -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(to right,#E8395A,#FF69B4,#2EC4B6,#45B7E8,#E8395A);z-index:3;"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow lang-ar">الوافد الجديد · صيف 2025</div>
+      <div class="hero-eyebrow lang-he">חדש הגיע · קיץ 2025</div>
+
+      <h1 class="hero-title lang-ar">أزياء تليق<br>بكِ</h1>
+      <h1 class="hero-title lang-he">אופנה<br>שמדברת<br>אלייך</h1>
+
+      <p class="hero-sub lang-ar">أحدث صيحات الموضة النسائية — فساتين، بلوزات، وأطقم عصرية بأسعار تناسبك.</p>
+      <p class="hero-sub lang-he">הקולקציות החדשות הגיעו — שמלות, חולצות וסטים מודרניים במחירים שמתאימים לך.</p>
+
+      <div class="hero-ctas">
+        <a href="#new-arrivals" class="btn-primary lang-ar">
+          تسوقي الآن
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11.5 7H2.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#new-arrivals" class="btn-primary lang-he">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          לקניות
+        </a>
+        <a href="#contact" class="btn-outline-white lang-ar">تواصلي معنا</a>
+        <a href="#contact" class="btn-outline-white lang-he">צרי קשר</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── New Arrivals ── -->
+  <section class="section" id="new-arrivals">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <h2 class="section-title lang-ar">وصل حديثاً</h2>
+        <h2 class="section-title lang-he">חדש בחנות</h2>
+        <a href="#contact" class="section-link lang-ar">عرض الكل</a>
+        <a href="#contact" class="section-link lang-he">לכל הפריטים</a>
+      </div>
+
+      <div class="product-grid" id="products-grid">
+        <!-- מוצרים נטענים אוטומטית מממשק הניהול -->
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Categories ── -->
+  <section class="section" id="categories" style="padding-top: 0;">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <h2 class="section-title lang-ar">تسوقي حسب الفئة</h2>
+        <h2 class="section-title lang-he">קניות לפי קטגוריה</h2>
+      </div>
+
+      <div class="cat-grid reveal">
+        <div class="cat-tile">
+          <img src="https://images.pexels.com/photos/16376540/pexels-photo-16376540.jpeg?auto=compress&cs=tinysrgb&w=700&h=480&fit=crop" alt="בגדי ים וביקיני">
+          <div class="cat-tile-overlay"></div>
+          <div class="cat-tile-content">
+            <span class="cat-tile-label lang-ar">ملابس السباحة</span>
+            <span class="cat-tile-label lang-he">בגדי ים וביקיני</span>
+            <a href="#contact" class="cat-tile-btn lang-ar" tabindex="0">
+              استكشفي الكولكشن
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M10.5 6.5H2.5M10.5 6.5L7.5 3.5M10.5 6.5L7.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#contact" class="cat-tile-btn lang-he" tabindex="0">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5H10.5M10.5 6.5L7.5 3.5M10.5 6.5L7.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              לקולקציה
+            </a>
+          </div>
+        </div>
+
+        <div class="cat-tile">
+          <img src="https://images.pexels.com/photos/29762904/pexels-photo-29762904.jpeg?auto=compress&cs=tinysrgb&w=700&h=480&fit=crop" alt="שמלות קיץ">
+          <div class="cat-tile-overlay"></div>
+          <div class="cat-tile-content">
+            <span class="cat-tile-label lang-ar">أطقم وتيشيرتات</span>
+            <span class="cat-tile-label lang-he">סטים וטריקו צבעוני</span>
+            <a href="#contact" class="cat-tile-btn lang-ar" tabindex="0">
+              استكشفي الكولكشن
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M10.5 6.5H2.5M10.5 6.5L7.5 3.5M10.5 6.5L7.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#contact" class="cat-tile-btn lang-he" tabindex="0">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5H10.5M10.5 6.5L7.5 3.5M10.5 6.5L7.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              לקולקציה
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── About ── -->
+  <section id="about-strip">
+    <div class="about-inner">
+      <div class="reveal">
+        <div class="about-label lang-ar">عن المتجر</div>
+        <div class="about-label lang-he">אודות החנות</div>
+
+        <h2 class="about-title lang-ar">أزياء راقية،<br>بأسعار تناسبك</h2>
+        <h2 class="about-title lang-he">אופנה יוקרתית,<br>במחיר שמתאים לך</h2>
+
+        <p class="about-text lang-ar">Luna Boutique بوتيك متخصص في أزياء المرأة العصرية. نقدم أحدث الصيحات من فساتين، بلوزات، وأطقم بجودة عالية — في قلب الناصرة. هدفنا أن كل امرأة تخرج من عندنا تشعر بالثقة والأناقة.</p>
+        <p class="about-text lang-he">Luna Boutique הוא בוטיק המתמחה באופנה נשית מודרנית. אנחנו מביאים את הטרנדים החדשים ביותר — שמלות, חולצות וסטים באיכות גבוהה — בלב נצרת עילית. המטרה שלנו היא שכל אישה תצא מאיתנו עם ביטחון ואלגנטיות.</p>
+
+        <a href="#contact" class="btn-primary lang-ar" style="background:var(--white);color:var(--black);">
+          تواصلي معنا
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11.5 7H2.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#contact" class="btn-primary lang-he" style="background:var(--white);color:var(--black);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          צרי קשר
+        </a>
+      </div>
+
+      <div class="about-img-wrap reveal">
+        <img src="https://images.pexels.com/photos/10486125/pexels-photo-10486125.jpeg?auto=compress&cs=tinysrgb&w=600&h=480&fit=crop" alt="Luna Boutique">
+        <div class="about-img-accent"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Instagram gallery ── -->
+  <section class="section" style="padding: 0;">
+    <div style="text-align:center; padding: 56px 32px 28px;">
+      <p style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray);margin-bottom:8px;" class="reveal">
+        <span class="lang-ar">تابعينا على انستقرام</span>
+        <span class="lang-he">עקבו אחרינו באינסטגרם</span>
+      </p>
+      <h2 class="section-title reveal">@top.fashion.majdalkrum</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><img src="https://images.pexels.com/photos/31094950/pexels-photo-31094950.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="ביקיני"><div class="gallery-item-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div></div>
+      <div class="gallery-item reveal" style="transition-delay:.06s;"><img src="https://images.pexels.com/photos/16027537/pexels-photo-16027537.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="חליפת ים"><div class="gallery-item-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div></div>
+      <div class="gallery-item reveal" style="transition-delay:.12s;"><img src="https://images.pexels.com/photos/16376540/pexels-photo-16376540.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="ביקיני ים"><div class="gallery-item-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div></div>
+      <div class="gallery-item reveal" style="transition-delay:.18s;"><img src="https://images.pexels.com/photos/27542218/pexels-photo-27542218.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="חליפת ים אדומה"><div class="gallery-item-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div></div>
+      <div class="gallery-item reveal" style="transition-delay:.24s;"><img src="https://images.pexels.com/photos/29762904/pexels-photo-29762904.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="שמלה ירוקה"><div class="gallery-item-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div></div>
+      <div class="gallery-item reveal" style="transition-delay:.3s;"><img src="https://images.pexels.com/photos/4589213/pexels-photo-4589213.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&fit=crop" alt="שמלה פרחונית"><div class="gallery-item-overlay"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div></div>
+    </div>
+  </section>
+
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="reveal">
+        <h2 class="contact-title lang-ar">تواصلي معنا</h2>
+        <h2 class="contact-title lang-he">צרי קשר</h2>
+        <p class="contact-sub lang-ar">يسعدنا مساعدتك — تواصلي معنا عبر واتساب أو زوري المتجر مباشرة</p>
+        <p class="contact-sub lang-he">נשמח לעזור — צרי קשר דרך WhatsApp או בקרי בחנות</p>
+      </div>
+
+      <div class="contact-cards reveal">
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.41 11 19.79 19.79 0 01.36 2.36a2 2 0 011.99-1.36h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.42a16 16 0 006.72 6.72l.77-.77a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact-card-label lang-ar">الهاتف</div>
+          <div class="contact-card-label lang-he">טלפון</div>
+          <div class="contact-card-value"><a href="tel:+972501234567" style="transition:opacity 0.2s ease;" onmouseenter="this.style.opacity='0.65'" onmouseleave="this.style.opacity='1'">050-123-4567</a></div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-card-label lang-ar">العنوان</div>
+          <div class="contact-card-label lang-he">כתובת</div>
+          <div class="contact-card-value lang-ar" data-store="address_ar">شارع هرتزل 15، الناصرة</div>
+          <div class="contact-card-value lang-he" data-store="address_he">רחוב הרצל 15, נצרת עילית</div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="contact-card-label lang-ar">ساعات العمل</div>
+          <div class="contact-card-label lang-he">שעות פתיחה</div>
+          <div class="contact-card-value lang-ar" data-store="hours_ar">الثلاثاء – الأحد<br>11:00 – 20:00</div>
+          <div class="contact-card-value lang-he" data-store="hours_he">שלישי – ראשון<br>11:00 – 20:00</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <a href="https://wa.me/972501234567" target="_blank" rel="noopener" class="wa-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span class="lang-ar">ابدئي المحادثة على واتساب</span>
+          <span class="lang-he">התחילי שיחה ב-WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Newsletter ── -->
+  <section id="newsletter">
+    <div class="section-inner">
+      <h2 class="newsletter-title lang-ar">كوني أول من يعرف</h2>
+      <h2 class="newsletter-title lang-he" id="store-instagram-display">היי הראשונה לדעת</h2>
+      <p class="newsletter-sub lang-ar">اشتركي لتصلك آخر العروض والوافدات الجديدة</p>
+      <p class="newsletter-sub lang-he">הירשמי לקבלת עדכונים על מבצעים ופריטים חדשים</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="your@email.com" aria-label="Email">
+        <button type="submit">
+          <span class="lang-ar">اشتركي</span>
+          <span class="lang-he">הרשמה</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">LUNA BOUTIQUE</div>
+          <p class="footer-tagline lang-ar">بوتيك أزياء نسائية في الناصرة — أحدث الصيحات، أفضل الأسعار.</p>
+          <p class="footer-tagline lang-he">בוטיק אופנה נשי בנצרת עילית — הטרנדים החדשים, המחירים הטובים ביותר.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram" tabindex="0">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://wa.me/972501234567" target="_blank" rel="noopener" aria-label="WhatsApp" tabindex="0">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+            <a href="tel:+972501234567" aria-label="Phone" tabindex="0">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.41 11 19.79 19.79 0 01.36 2.36a2 2 0 011.99-1.36h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.42a16 16 0 006.72 6.72l.77-.77a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title lang-ar">المتجر</div>
+          <div class="footer-col-title lang-he">החנות</div>
+          <ul>
+            <li><a href="#new-arrivals" class="lang-ar">وصل حديثاً</a><a href="#new-arrivals" class="lang-he">חדש בחנות</a></li>
+            <li><a href="#categories" class="lang-ar">الفساتين</a><a href="#categories" class="lang-he">שמלות</a></li>
+            <li><a href="#categories" class="lang-ar">البلوزات</a><a href="#categories" class="lang-he">חולצות</a></li>
+            <li><a href="#categories" class="lang-ar">الأطقم</a><a href="#categories" class="lang-he">סטים</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title lang-ar">معلومات</div>
+          <div class="footer-col-title lang-he">מידע</div>
+          <ul>
+            <li><a href="#about-strip" class="lang-ar">عنّا</a><a href="#about-strip" class="lang-he">אודות</a></li>
+            <li><a href="#contact" class="lang-ar">تواصلي</a><a href="#contact" class="lang-he">צרי קשר</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title lang-ar">تواصلي</div>
+          <div class="footer-col-title lang-he">צרי קשר</div>
+          <ul>
+            <li><a href="tel:+972501234567">050-123-4567</a></li>
+            <li>
+              <a class="lang-ar">شارع هرتزل 15، الناصرة</a>
+              <a class="lang-he">רחוב הרצל 15, נצרת עילית</a>
+            </li>
+            <li>
+              <a class="lang-ar">الثلاثاء – الأحد: 11–20</a>
+              <a class="lang-he">שלישי – ראשון: 11–20</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy lang-ar">© 2025 Luna Boutique. جميع الحقوق محفوظة.</p>
+        <p class="footer-copy lang-he">© 2025 Luna Boutique. כל הזכויות שמורות.</p>
+        <p class="footer-copy">Made with ♥ by <a href="#" style="color:rgba(255,255,255,0.4);transition:color .2s;" onmouseenter="this.style.color='rgba(255,255,255,0.7)'" onmouseleave="this.style.color='rgba(255,255,255,0.4)'">orai</a></p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Language toggle
+    const html = document.documentElement;
+    const langBtn = document.getElementById('lang-btn');
+    langBtn.addEventListener('click', () => {
+      const current = html.getAttribute('data-lang');
+      const next = current === 'ar' ? 'he' : 'ar';
+      html.setAttribute('data-lang', next);
+      html.setAttribute('lang', next);
+      html.setAttribute('dir', 'rtl');
+    });
+
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('shadowed', window.scrollY > 20);
+    }, { passive: true });
+
+    // Mobile burger
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    burgerBtn.addEventListener('click', () => {
+      const isOpen = mobileNav.style.display === 'flex';
+      mobileNav.style.display = isOpen ? 'none' : 'flex';
+      burgerBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.style.display = 'none';
+        burgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── LOAD DATA FROM ADMIN ──
+    const STORAGE_KEY = "tf_data";
+    const DEFAULTS = {
+      store: {
+        phone: "050-123-4567",
+        whatsapp: "972501234567",
+        address_he: "רחוב הרצל 15, נצרת עילית",
+        address_ar: "شارع هرتزل 15، الناصرة",
+        hours_he: "שלישי – ראשון\n11:00 – 20:00",
+        hours_ar: "الثلاثاء – الأحد\n11:00 – 20:00",
+        instagram: "@top.fashion.majdalkrum"
+      },
+      products: [
+        { id:"p1", name_he:"ביקיני צבעוני", name_ar:"بكيني بألوان مبهجة", image:"https://images.pexels.com/photos/31094950/pexels-photo-31094950.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop", badge_he:"חדש", badge_ar:"جديد", show_badge:true },
+        { id:"p2", name_he:"חליפת ים טורקיז", name_ar:"مايوه تركواز أنيق", image:"https://images.pexels.com/photos/16027537/pexels-photo-16027537.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop", badge_he:"הנמכר ביותר", badge_ar:"الأكثر مبيعاً", show_badge:true },
+        { id:"p3", name_he:"חליפת ים אדומה", name_ar:"مايوه أحمر كلاسيكي", image:"https://images.pexels.com/photos/27542218/pexels-photo-27542218.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop", badge_he:"", badge_ar:"", show_badge:false },
+        { id:"p4", name_he:"שמלת קיץ פרחונית", name_ar:"فستان صيفي بالأزهار", image:"https://images.pexels.com/photos/4589213/pexels-photo-4589213.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop", badge_he:"בלעדי", badge_ar:"حصري", show_badge:true }
+      ]
+    };
+
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULTS;
+
+    // Render products
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      if (!grid) return;
+      grid.innerHTML = saved.products.map((p, i) => `
+        <div class="product-card reveal" tabindex="0" style="transition-delay:${i*0.08}s;">
+          <div class="product-img-wrap">
+            <img src="${p.image}" alt="${p.name_he}" loading="lazy">
+            ${p.show_badge && p.badge_he ? `<div class="product-badge lang-he" style="background:#E8395A;">${p.badge_he}</div>` : ''}
+            ${p.show_badge && p.badge_ar ? `<div class="product-badge lang-ar" style="background:#E8395A;">${p.badge_ar}</div>` : ''}
+          </div>
+          <div class="product-info">
+            <div class="product-name lang-he">${p.name_he}</div>
+            <div class="product-name lang-ar">${p.name_ar}</div>
+            <div class="product-cta lang-he">← ליצירת קשר</div>
+            <div class="product-cta lang-ar">تواصلي للسعر ←</div>
+          </div>
+        </div>
+      `).join('');
+      // Re-observe newly added elements
+      grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    }
+
+    // Update store contact info
+    function applyStoreData() {
+      const s = saved.store;
+      const wa = s.whatsapp || '972501234567';
+      const phone = s.phone || '050-123-4567';
+
+      // WhatsApp links
+      document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+        a.href = `https://wa.me/${wa}`;
+      });
+      // Phone links
+      document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+        a.href = `tel:+${wa}`;
+        if (!a.closest('.footer-col') || a.textContent.includes('054')) a.textContent = phone;
+      });
+
+      // Contact card values (address, hours)
+      document.querySelectorAll('[data-store]').forEach(el => {
+        const key = el.dataset.store;
+        if (s[key]) el.innerHTML = s[key].replace(/\n/g, '<br>');
+      });
+
+      // Instagram
+      const igEl = document.getElementById('store-instagram-display');
+      if (igEl && s.instagram) igEl.textContent = s.instagram;
+    }
+
+    renderProducts();
+    applyStoreData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Fashion — ניהול</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    * { -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Heebo', sans-serif; background: #F4F5F7; color: #1a1a2e; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+    input, textarea, select { font-family: inherit; }
+
+    /* ── LOGIN ── */
+    #login-screen {
+      position: fixed; inset: 0; z-index: 999;
+      background: #0A0A0A;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+    }
+    .login-box {
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 48px 40px;
+      width: 100%; max-width: 380px;
+      display: flex; flex-direction: column; align-items: center; gap: 24px;
+    }
+    .login-logo {
+      font-size: 22px; font-weight: 800; letter-spacing: 0.14em; color: #fff;
+    }
+    .login-sub { font-size: 13px; color: rgba(255,255,255,0.4); text-align: center; }
+    .login-input {
+      width: 100%; padding: 13px 16px; border-radius: 8px;
+      background: #222; border: 1.5px solid #333; color: #fff; font-size: 15px;
+      outline: none; transition: border-color 0.2s ease; text-align: center; letter-spacing: 0.1em;
+    }
+    .login-input:focus { border-color: #E8395A; }
+    .login-btn {
+      width: 100%; padding: 13px; border-radius: 8px;
+      background: #E8395A; color: #fff; font-size: 15px; font-weight: 700;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .login-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .login-btn:active { transform: translateY(0); }
+    #login-error {
+      font-size: 13px; color: #E8395A; min-height: 18px; text-align: center;
+    }
+
+    /* ── TOP BAR ── */
+    #topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      height: 60px; background: #0A0A0A;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; gap: 16px;
+    }
+    .topbar-logo { font-size: 16px; font-weight: 800; letter-spacing: 0.12em; color: #fff; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-preview {
+      padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      background: transparent; border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7);
+      transition: all 0.2s ease;
+    }
+    .btn-preview:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+    .btn-save {
+      padding: 8px 22px; border-radius: 6px; font-size: 13px; font-weight: 700;
+      background: #E8395A; color: #fff;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .btn-save:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-save:active { transform: translateY(0); }
+
+    /* ── TABS ── */
+    #tabs {
+      position: fixed; top: 60px; left: 0; right: 0; z-index: 40;
+      background: #fff; border-bottom: 1px solid #E5E7EB;
+      display: flex; gap: 0; padding: 0 28px;
+    }
+    .tab-btn {
+      padding: 14px 20px; font-size: 14px; font-weight: 600; color: #6B7280;
+      background: transparent; border-bottom: 2.5px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .tab-btn:hover { color: #1a1a2e; }
+    .tab-btn.active { color: #E8395A; border-color: #E8395A; }
+
+    /* ── MAIN CONTENT ── */
+    #admin-content {
+      padding-top: 116px; padding-bottom: 60px;
+      max-width: 1000px; margin: 0 auto; padding-right: 28px; padding-left: 28px;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-size: 20px; font-weight: 800; color: #0A0A0A; margin-bottom: 6px;
+    }
+    .section-sub { font-size: 13px; color: #6B7280; margin-bottom: 28px; }
+
+    /* ── PRODUCT CARDS EDITOR ── */
+    #products-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+
+    .prod-card {
+      background: #fff; border-radius: 12px; border: 1px solid #E5E7EB;
+      padding: 20px; display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 20px; align-items: start;
+      transition: box-shadow 0.2s ease;
+    }
+    .prod-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+
+    .prod-img-wrap {
+      width: 100px; height: 130px; border-radius: 8px;
+      overflow: hidden; background: #F4F5F7; flex-shrink: 0;
+      border: 1px solid #E5E7EB;
+    }
+    .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+    .prod-fields { display: flex; flex-direction: column; gap: 10px; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-row.single { grid-template-columns: 1fr; }
+
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #9CA3AF;
+    }
+    .field-input {
+      padding: 9px 12px; border-radius: 7px; border: 1.5px solid #E5E7EB;
+      font-size: 14px; color: #1a1a2e; background: #FAFAFA;
+      outline: none; transition: border-color 0.2s ease;
+    }
+    .field-input:focus { border-color: #E8395A; background: #fff; }
+
+    .badge-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge-toggle {
+      display: flex; align-items: center; gap: 6px; cursor: pointer;
+      font-size: 13px; color: #6B7280; user-select: none;
+    }
+    .toggle-switch {
+      position: relative; width: 36px; height: 20px;
+      background: #E5E7EB; border-radius: 100px;
+      transition: background 0.2s ease;
+    }
+    .toggle-switch::after {
+      content: ''; position: absolute; top: 2px; right: 2px;
+      width: 16px; height: 16px; border-radius: 50%; background: #fff;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    input[type="checkbox"]:checked + .toggle-switch { background: #E8395A; }
+    input[type="checkbox"]:checked + .toggle-switch::after { transform: translateX(-16px); }
+    input[type="checkbox"] { display: none; }
+
+    .prod-delete {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: transparent; border: 1.5px solid #E5E7EB; color: #9CA3AF;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.2s ease;
+    }
+    .prod-delete:hover { background: #FEE2E2; border-color: #FCA5A5; color: #E8395A; }
+
+    .btn-add-product {
+      width: 100%; padding: 14px; border-radius: 10px;
+      border: 2px dashed #D1D5DB; background: transparent;
+      font-size: 14px; font-weight: 600; color: #9CA3AF;
+      transition: all 0.2s ease;
+    }
+    .btn-add-product:hover { border-color: #E8395A; color: #E8395A; background: #FFF5F6; }
+
+    /* ── STORE FORM ── */
+    .store-form { display: flex; flex-direction: column; gap: 20px; }
+
+    .form-section {
+      background: #fff; border-radius: 12px; border: 1px solid #E5E7EB; padding: 24px;
+    }
+    .form-section-title {
+      font-size: 14px; font-weight: 700; color: #0A0A0A; margin-bottom: 16px;
+      padding-bottom: 12px; border-bottom: 1px solid #F3F4F6;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid.single { grid-template-columns: 1fr; }
+    .field-textarea {
+      padding: 10px 12px; border-radius: 7px; border: 1.5px solid #E5E7EB;
+      font-size: 14px; color: #1a1a2e; background: #FAFAFA;
+      outline: none; transition: border-color 0.2s ease; resize: vertical; min-height: 70px;
+    }
+    .field-textarea:focus { border-color: #E8395A; background: #fff; }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #0A0A0A; color: #fff; padding: 12px 28px; border-radius: 100px;
+      font-size: 14px; font-weight: 600; z-index: 999;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      opacity: 0; pointer-events: none; white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ── IMAGE HINT ── */
+    .img-hint {
+      font-size: 11px; color: #9CA3AF; margin-top: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .prod-card { grid-template-columns: 80px 1fr; }
+      .prod-delete { grid-column: 2; justify-self: end; margin-top: -8px; }
+      .field-row { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── LOGIN ── -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">TOP FASHION</div>
+    <div class="login-sub">ממשק ניהול לבעל החנות</div>
+    <input type="password" id="pwd-input" class="login-input" placeholder="הכנס סיסמה" onkeydown="if(event.key==='Enter')login()">
+    <button class="login-btn" onclick="login()">כניסה</button>
+    <div id="login-error"></div>
+  </div>
+</div>
+
+<!-- ── ADMIN ── -->
+<div id="admin-panel">
+
+  <!-- Top bar -->
+  <div id="topbar">
+    <div class="topbar-logo">TOP FASHION — ניהול</div>
+    <div class="topbar-actions">
+      <a href="index.html" target="_blank" class="btn-preview">צפה באתר ↗</a>
+      <button class="btn-save" onclick="saveAll()">💾 שמור הכל</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div id="tabs">
+    <button class="tab-btn active" onclick="showTab('products', this)">🛍 מוצרים</button>
+    <button class="tab-btn" onclick="showTab('store', this)">🏪 פרטי חנות</button>
+  </div>
+
+  <!-- Content -->
+  <div id="admin-content">
+
+    <!-- PRODUCTS TAB -->
+    <div id="tab-products" class="tab-pane active">
+      <div class="section-title">ניהול מוצרים</div>
+      <div class="section-sub">ערוך, הוסף או מחק מוצרים. שינויים יופיעו באתר אחרי לחיצה על "שמור הכל".</div>
+
+      <div id="products-list"></div>
+
+      <button class="btn-add-product" onclick="addProduct()">+ הוסף מוצר חדש</button>
+    </div>
+
+    <!-- STORE INFO TAB -->
+    <div id="tab-store" class="tab-pane">
+      <div class="section-title">פרטי החנות</div>
+      <div class="section-sub">עדכן מספר טלפון, כתובת ושעות פעילות.</div>
+
+      <div class="store-form">
+
+        <div class="form-section">
+          <div class="form-section-title">📞 יצירת קשר</div>
+          <div class="form-grid">
+            <div class="field-group">
+              <div class="field-label">טלפון (מוצג באתר)</div>
+              <input class="field-input" id="store-phone" type="tel" placeholder="054-265-6966">
+            </div>
+            <div class="field-group">
+              <div class="field-label">מספר WhatsApp (ספרות בלבד)</div>
+              <input class="field-input" id="store-whatsapp" type="text" placeholder="972542656966">
+              <div class="img-hint">לדוגמה: 972542656966 (עם קידומת 972 במקום 0)</div>
+            </div>
+            <div class="field-group">
+              <div class="field-label">אינסטגרם</div>
+              <input class="field-input" id="store-instagram" placeholder="@top.fashion.majdalkrum">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">📍 כתובת</div>
+          <div class="form-grid">
+            <div class="field-group">
+              <div class="field-label">כתובת — עברית</div>
+              <input class="field-input" id="store-address-he" placeholder="סלאח א-דין, מג'ד אל-כרום">
+            </div>
+            <div class="field-group">
+              <div class="field-label">كتابة العنوان — عربي</div>
+              <input class="field-input" id="store-address-ar" placeholder="سلاح الدين، مجد الكروم" dir="rtl">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-title">🕐 שעות פעילות</div>
+          <div class="form-grid">
+            <div class="field-group">
+              <div class="field-label">שעות — עברית</div>
+              <textarea class="field-textarea" id="store-hours-he" placeholder="שלישי – ראשון&#10;11:00 – 20:00"></textarea>
+            </div>
+            <div class="field-group">
+              <div class="field-label">ساعات العمل — عربي</div>
+              <textarea class="field-textarea" id="store-hours-ar" placeholder="الثلاثاء – الأحد&#10;11:00 – 20:00" dir="rtl"></textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast">✓ נשמר בהצלחה!</div>
+
+<script>
+  const ADMIN_PASS = "topfashion1";
+  const STORAGE_KEY = "tf_data";
+
+  const DEFAULTS = {
+    store: {
+      phone: "054-265-6966",
+      whatsapp: "972542656966",
+      address_he: "סלאח א-דין, מג'ד אל-כרום",
+      address_ar: "سلاح الدين، مجد الكروم",
+      hours_he: "שלישי – ראשון\n11:00 – 20:00",
+      hours_ar: "الثلاثاء – الأحد\n11:00 – 20:00",
+      instagram: "@top.fashion.majdalkrum"
+    },
+    products: [
+      {
+        id: "p1",
+        name_he: "ביקיני צבעוני",
+        name_ar: "بكيني بألوان مبهجة",
+        image: "https://images.pexels.com/photos/31094950/pexels-photo-31094950.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop",
+        badge_he: "חדש",
+        badge_ar: "جديد",
+        show_badge: true
+      },
+      {
+        id: "p2",
+        name_he: "חליפת ים טורקיז",
+        name_ar: "مايوه تركواز أنيق",
+        image: "https://images.pexels.com/photos/16027537/pexels-photo-16027537.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop",
+        badge_he: "הנמכר ביותר",
+        badge_ar: "الأكثر مبيعاً",
+        show_badge: true
+      },
+      {
+        id: "p3",
+        name_he: "חליפת ים אדומה",
+        name_ar: "مايوه أحمر كلاسيكي",
+        image: "https://images.pexels.com/photos/27542218/pexels-photo-27542218.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop",
+        badge_he: "",
+        badge_ar: "",
+        show_badge: false
+      },
+      {
+        id: "p4",
+        name_he: "שמלת קיץ פרחונית",
+        name_ar: "فستان صيفي بالأزهار",
+        image: "https://images.pexels.com/photos/4589213/pexels-photo-4589213.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop",
+        badge_he: "בלעדי",
+        badge_ar: "حصري",
+        show_badge: true
+      }
+    ]
+  };
+
+  let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(DEFAULTS));
+
+  /* ── LOGIN ── */
+  function login() {
+    const val = document.getElementById('pwd-input').value;
+    if (val === ADMIN_PASS) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'block';
+      loadStoreForm();
+      renderProducts();
+    } else {
+      const err = document.getElementById('login-error');
+      err.textContent = 'סיסמה שגויה. נסה שוב.';
+      document.getElementById('pwd-input').value = '';
+      setTimeout(() => { err.textContent = ''; }, 3000);
+    }
+  }
+
+  /* ── TABS ── */
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ── PRODUCTS ── */
+  function renderProducts() {
+    const list = document.getElementById('products-list');
+    list.innerHTML = '';
+    data.products.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'prod-card';
+      card.dataset.id = p.id;
+      card.innerHTML = `
+        <div class="prod-img-wrap">
+          <img id="prev-${p.id}" src="${p.image || 'https://placehold.co/100x130/f4f5f7/ccc?text=תמונה'}" alt="">
+        </div>
+
+        <div class="prod-fields">
+          <div class="field-row single">
+            <div class="field-group">
+              <div class="field-label">קישור לתמונה (URL)</div>
+              <input class="field-input" data-field="image" value="${p.image}"
+                placeholder="https://images.pexels.com/..."
+                oninput="updateField('${p.id}','image',this.value); updatePreview('${p.id}',this.value)">
+              <div class="img-hint">הכנס קישור לתמונה מהאינטרנט</div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">שם המוצר — עברית</div>
+              <input class="field-input" data-field="name_he" value="${p.name_he}"
+                placeholder="שם המוצר"
+                oninput="updateField('${p.id}','name_he',this.value)">
+            </div>
+            <div class="field-group">
+              <div class="field-label">اسم المنتج — عربي</div>
+              <input class="field-input" dir="rtl" data-field="name_ar" value="${p.name_ar}"
+                placeholder="اسم المنتج"
+                oninput="updateField('${p.id}','name_ar',this.value)">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">תגית — עברית (חדש / מבצע...)</div>
+              <input class="field-input" data-field="badge_he" value="${p.badge_he}"
+                placeholder="חדש"
+                oninput="updateField('${p.id}','badge_he',this.value)">
+            </div>
+            <div class="field-group">
+              <div class="field-label">التسمية — عربي</div>
+              <input class="field-input" dir="rtl" data-field="badge_ar" value="${p.badge_ar}"
+                placeholder="جديد"
+                oninput="updateField('${p.id}','badge_ar',this.value)">
+            </div>
+          </div>
+          <div class="badge-row">
+            <label class="badge-toggle">
+              <input type="checkbox" ${p.show_badge ? 'checked' : ''}
+                onchange="updateField('${p.id}','show_badge',this.checked)">
+              <div class="toggle-switch"></div>
+              הצג תגית
+            </label>
+          </div>
+        </div>
+
+        <button class="prod-delete" onclick="deleteProduct('${p.id}')" title="מחק מוצר">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 4H14M5 4V2.5C5 2.22 5.22 2 5.5 2H10.5C10.78 2 11 2.22 11 2.5V4M6 7V12M10 7V12M3 4L3.8 13.5C3.85 13.8 4.1 14 4.4 14H11.6C11.9 14 12.15 13.8 12.2 13.5L13 4"
+              stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function updatePreview(id, url) {
+    const img = document.getElementById('prev-' + id);
+    if (img && url) img.src = url;
+  }
+
+  function updateField(id, field, value) {
+    const p = data.products.find(p => p.id === id);
+    if (p) p[field] = value;
+  }
+
+  function addProduct() {
+    const newId = 'p' + Date.now();
+    data.products.push({
+      id: newId,
+      name_he: "",
+      name_ar: "",
+      image: "",
+      badge_he: "חדש",
+      badge_ar: "جديد",
+      show_badge: true
+    });
+    renderProducts();
+    // Scroll to new card
+    setTimeout(() => {
+      document.getElementById('products-list').lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
+  }
+
+  function deleteProduct(id) {
+    if (!confirm('למחוק את המוצר הזה?')) return;
+    data.products = data.products.filter(p => p.id !== id);
+    renderProducts();
+  }
+
+  /* ── STORE FORM ── */
+  function loadStoreForm() {
+    const s = data.store;
+    document.getElementById('store-phone').value = s.phone || '';
+    document.getElementById('store-whatsapp').value = s.whatsapp || '';
+    document.getElementById('store-address-he').value = s.address_he || '';
+    document.getElementById('store-address-ar').value = s.address_ar || '';
+    document.getElementById('store-hours-he').value = s.hours_he || '';
+    document.getElementById('store-hours-ar').value = s.hours_ar || '';
+    document.getElementById('store-instagram').value = s.instagram || '';
+  }
+
+  function collectStoreForm() {
+    data.store.phone = document.getElementById('store-phone').value;
+    data.store.whatsapp = document.getElementById('store-whatsapp').value;
+    data.store.address_he = document.getElementById('store-address-he').value;
+    data.store.address_ar = document.getElementById('store-address-ar').value;
+    data.store.hours_he = document.getElementById('store-hours-he').value;
+    data.store.hours_ar = document.getElementById('store-hours-ar').value;
+    data.store.instagram = document.getElementById('store-instagram').value;
+  }
+
+  /* ── SAVE ── */
+  function saveAll() {
+    collectStoreForm();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    showToast('✓ נשמר בהצלחה!');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Enter key on password
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && document.getElementById('login-screen').style.display !== 'none') login();
+  });
+</script>
+</body>
+</html>
