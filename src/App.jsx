@@ -386,10 +386,19 @@ function Contact() {
   const [state, setState] = useState('idle')
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' })
   const handle = e => setForm(f => ({ ...f, [e.target.name]: e.target.value }))
-  const submit = e => {
+  const submit = async e => {
     e.preventDefault()
     setState('sending')
-    setTimeout(() => setState('sent'), 1800)
+    try {
+      const res = await fetch('https://formspree.io/f/xjgqgygo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(form),
+      })
+      setState(res.ok ? 'sent' : 'idle')
+    } catch {
+      setState('idle')
+    }
   }
 
   const cls = "w-full bg-[#0D1320] border border-[#1A2336] rounded-xl px-4 py-3 font-inter text-sm text-white placeholder-[#2A3A4E] focus:outline-none focus:border-[#C9A84C]/40 transition-colors duration-200"
